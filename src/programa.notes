@@ -1,0 +1,181 @@
+# Lo que hace cada linea del programa en BASIC. tools/listado.py lo junta con los bytes del cartucho y lo mete en src/warrior.asm.
+#   B linea  titulo de un bloque          R linea  nombre de una rutina (lo que se llama con GOSUB)
+#   C linea o desde-hasta  comentario     V variable  que guarda
+B 50 EL ARRANQUE
+C 50 El saludo: un emblema pequeno en medio de la pantalla, y un rato
+C 100 Errores, a la 7000. Sprites, caracteres y colores; pinta la primera habitacion
+C 140 El guerrero, dos sprites, uno por color; y el titulo
+C 160 El ano que pone en la pantalla es 1983. Espera a que se pulse, con la musica
+C 210 Ya han pulsado: el azar empieza por el reloj
+C 220 Fuerza y golpes, diez y algo; lo demas, cero
+C 230 Las posturas del guerrero, y las 34 cosas
+C 250 Cada cosa: el nombre hasta la A, que cambia, si suma o resta, lo fijo y lo que puede subir
+C 260-340 Mas cosas
+C 400 Los seis numeros del guerrero. Y los 19 monstruos: nombre, ataque, golpes que aguanta y color
+C 470 Mas monstruos
+C 610 A sus listas, y el guerrero en el centro de la pantalla
+B 630 UN PASO
+C 630 Cuenta los pasos, para mover las piernas
+C 640 Si hay un monstruo, se acerca; si ya le ha cogido, a pelear
+C 650 La barra, para guardar o cargar. Si no, la palanca; quieto, espera un poco
+C 660 El sitio nuevo. Si en una esquina hay un cofre, vale
+C 670 Las cuatro esquinas tienen que ser suelo: cuatro casillas distintas que suman 846
+C 680 Si se sale del centro, no anda el: corre el mapa. Y al entrar donde hay un monstruo, aparece. El 20 es el dragon
+C 690 Las dos habitaciones del dragon
+C 700 Nada
+C 710 El monstruo, hacia el guerrero
+C 720 El guerrero, con un pie o con el otro, y el ruido del paso
+C 740 Si pisa un cofre, lo abre
+C 760 Otro paso
+B 770 UN COFRE
+R 770 abre_un_cofre
+C 770 Lo borra de la lista y de la pantalla, y mira que era
+C 800 Escribe el nombre, letra a letra, hasta la A
+C 810 "habia."
+C 820 Lo fijo, mas lo que toque al azar; si sale cero, otra vez
+C 830 Dice que cambia, y cuanto
+C 850 Lo va sumando de uno en uno. Si algo llega a cero, se acabo
+C 860 Borra el letrero
+B 870 EL MONSTRUO
+R 870 acerca_al_monstruo
+C 870 Lo pone; si se sale de la habitacion, desaparece
+C 890 A menos de una casilla, lo ha cogido
+B 910 EL MARCADOR
+R 910 pinta_el_marcador
+C 910 El rotulo Warrior, hecho de caracteres cambiados
+C 940 Nada baja de cero
+C 950 Ni sube de 99
+C 960-1000 Los seis numeros
+B 1020 LA PELEA
+C 1020 El aviso. Cada pelea cuesta un punto de fuerza, aunque se gane
+C 1040-1160 El cartel: quien lo ha cogido, y ¡a luchar!
+C 1210 Fuerza y ataque, por un azar, mas la experiencia, menos el ataque del otro por otro azar. Si es mayor que cero, gana el asalto
+C 1230 El ruido de las espadas
+C 1240 Los dos, uno frente a otro
+C 1270 Si gana, avanza hasta el borde; si pierde, retrocede
+C 1290 Paso a paso
+C 1320 Fuera el monstruo
+C 1330 "¡Has ganado!" o "Has perdido y te han hecho dano"
+C 1340 Le quita golpes. Si aun le quedan, "pero sigue vivo". Si no, experiencia
+C 1360 La musica de ganar
+C 1370 Lo borra de la lista
+C 1380 Pinta otra vez la habitacion, con el guerrero donde estaba
+C 1390 El monstruo recupera sus golpes, para la proxima
+C 1400 Pierde golpes, menos lo que pare la armadura, que se gasta; y un punto de fuerza
+C 1410 Sin fuerza o sin golpes, se acabo
+C 1420 "¿Luchas otra vez?"
+C 1440 El boton, si
+C 1450 La palanca, no: escapa
+B 1460 EL DRAGON
+C 1460 Ataque de 100 a 139 y de 40 a 89 golpes, al azar cada vez
+C 1470 El guerrero se va acercando
+C 1480 Con el ruido de los pasos
+C 1490 El dragon: dos sprites, uno encima de otro
+C 1500-1510 El aviso, y su musica
+C 1530 El ruido de la pelea
+C 1540 El dragon tiembla y cambia de color
+C 1550 Y el guerrero con el
+C 1560 El dragon, otra vez de su color
+C 1570 La misma cuenta que con los demas
+C 1580 Cuantos golpes
+C 1590 Lo que le queda al dragon
+C 1600 Si gana el asalto, le quita golpes y algo de ataque. Con el ultimo, escribe H, que no existe: queria poner HP, y sale un 0
+C 1610 Si lo pierde, los pierde el. Aqui no se puede escapar
+B 1630 SE ACABO
+C 1630 El guerrero da vueltas
+C 1640 Y desaparece
+C 1650 Limpia el cartel
+C 1660-1670 Los letreros
+C 1680 La barra, y desde el principio
+C 1690 Ha ganado: fuera el dragon
+C 1710 "¡Felicidades! Has derrotado al dragon", y al final
+B 5000 LA MUSICA DE LA PORTADA
+R 5000 musica_de_la_portada
+C 5000 Vigila la barra y los dos mandos
+C 5010 Cinco trozos de bajo
+C 5020 La melodia, a dos voces, y el bajo
+C 5030 Empieza
+C 5040 Dos veces la primera parte
+C 5050 Dos veces la segunda, y otra vez
+R 5070 pulsa_el_mando_2
+C 5070 Con el mando 2
+R 5080 pulsa_el_mando_1
+C 5080 Con el mando 1
+R 5090 pulsa_la_barra
+C 5090 Con el teclado; y sale por la 210
+B 6000 LA CINTA
+R 6000 pregunta_si_guarda
+C 6000 s, guardar; l, cargar; n, seguir
+C 6010 Los seis numeros, al lado del mapa
+C 6030 Guarda 311 bytes: que cofres y monstruos quedan, donde esta y los numeros
+C 6040 Los carga
+C 6050 O sigue
+R 6500 prepara_la_cinta
+C 6500 "Prepara la cinta y pulsa ESPACIO"
+C 6510 Con n, se arrepiente
+C 6600 Pinta otra vez todo
+C 7000 Un error de la cinta lo dice; los demas, otra vez la misma orden
+B 8000 EL FINAL
+C 8000 El dibujo del final: ternas de bytes con una X, una Y y si se levanta el lapiz
+C 8010 Lo rellena y escribe THANK YOU y GAME OVER
+C 9000 La barra, y desde el principio
+V A lo que gana o pierde en el asalto, o lo que devuelven las rutinas
+V A$ los nombres de los monstruos
+V AP el ataque del dragon y, como lista, el de cada monstruo
+V AR no es una variable: es de ARM.CLASS, en un DATA
+V AS# no es una variable: es el AS de OPEN
+V AT 1, el monstruo lo ha cogido
+V BA no es una variable: es el BAT de un DATA
+V BL no es una variable: es el BLACK de un DATA
+V C el color de cada monstruo
+V CL no es una variable: es de ARM.CLASS, en un DATA
+V D los seis numeros del guerrero: fuerza, golpes, armadura, ataque, dinero y experiencia; y que cosa habia en el cofre
+V D$ una letra del nombre
+V D1 lo que tenia
+V D2 lo que va a tener
+V DE no es una variable: es DEVIL y DEMON, en un DATA
+V EX no es una variable: es EXPERIENCE, en un DATA
+V F que monstruo hay; 0, ninguno
+V FX la X del monstruo, en decimas de casilla
+V FY la Y del monstruo, en decimas de casilla
+V H nada: no existe, y por eso la linea 1600 escribe un 0
+V HI no es una variable: es HIT POINT, en un DATA
+V HP los golpes que aguantaba el monstruo, los del dragon y, como lista, los de cada uno
+V I para contar, o cuanto cambia
+V I$ la tecla
+V J para contar, o que numero cambia
+V K para contar
+V L para contar
+V M para contar
+V M1$ la melodia de la primera parte
+V M2$ su segunda voz
+V M3$ la melodia de la segunda parte
+V M4$ su segunda voz
+V M5$ el bajo de la primera parte
+V M6$ el bajo de la segunda
+V MA$ un trozo de bajo
+V MB$ otro
+V MC$ otro
+V MD$ otro
+V ME$ otro
+V MO no es una variable: es MONSTER y MOUTH, en un DATA
+V N$ los nombres de los seis numeros
+V O$ las 34 cosas
+V OC no es una variable: es OCTOPUS, en un DATA
+V PO no es una variable: es POINT, en un DATA
+V Q$ una raya del cartel
+V R lo que tiembla el dragon
+V RE cuantos golpes quita el asalto
+V S la palanca y, como lista, que dibujo toca en cada postura
+V S% la palanca: es la misma variable que S
+V SN no es una variable: es SNAKE, en un DATA
+V SP no es una variable: es SPIDER, en un DATA
+V ST con que se juega: 0 teclado, 1 y 2 mandos
+V T los pasos, o para contar
+V V una casilla de la pantalla
+V X la columna del guerrero en la pantalla
+V X1 la de antes
+V Y su fila
+V Y1 la de antes
+V Z la X del dibujo del final
+V Z$ un renglon vacio del cartel

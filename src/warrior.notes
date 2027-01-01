@@ -1,0 +1,290 @@
+# Notas de Warrior. L nombre, C comentario, B cabecera, D datos, F anchura
+D 0x8000 0x8010 cabecera "AB", sin INIT ni nada mas que la direccion del programa en BASIC, 0x8012
+D 0x8010 0x8012 donde_la_firma 0xBEE0: donde esta la marca "ASCII-MSX". No lo lee nadie
+D 0x8012 0x8013 cero_del_basic El cero que el BASIC exige delante del programa
+D 0x8013 0x9BFF programa El programa en BASIC: ver src/warrior.bas
+D 0x9BFF 0x9C00 un_byte_suelto 1Ah: un final de fichero. No lo lee nadie
+D 0x9C74 0x9D00 trozo_de_fuente_1 Parte de la rutina A0A5h, en texto, tal como la escribieron. No lo lee nadie
+D 0x9D00 0x9EE0 cofres Ciento sesenta: columna, fila y que hay
+D 0x9EE0 0x9F00 trozo_de_fuente_2 Un trozo de otro programa fuente. No lo lee nadie
+D 0x9F00 0x9FFF monstruos Ochenta y cinco: columna, fila y cual; el 20 es el dragon
+D 0x9FFF 0xA000 otro_byte_suelto No lo lee nadie
+D 0xA215 0xA225 muros Dieciseis maneras de cerrar una habitacion: un bit por esquina y por lado
+D 0xA2E7 0xA300 trozo_de_fuente_3 No lo lee nadie
+D 0xA3DA 0xA400 trozo_de_fuente_4 No lo lee nadie
+D 0xA400 0xA5F0 caracteres Del A0h al DDh: dieciseis clases de muro, el cofre, el rotulo Warrior y el suelo
+D 0xA5F0 0xA600 resto_de_otra_rutina_1 Codigo de otro programa. No lo lee nadie
+D 0xA600 0xA7F0 colores De esos mismos caracteres
+D 0xA7F0 0xA800 resto_de_otra_rutina_2 Codigo de otro programa. No lo lee nadie
+D 0xA800 0xAF00 sprites Cincuenta y seis: el guerrero, diecinueve monstruos y el dragon
+D 0xAF00 0xB000 trozo_de_fuente_5 Parte de la rutina A2C5h, en texto. Tambien se copia a la pantalla, detras de los sprites
+D 0xB000 0xB930 mapa Cuarenta y nueve filas de 48 habitaciones: de que es el muro y que lados cierra
+D 0xB930 0xB940 relleno Lo que quedo en la memoria
+D 0xB940 0xBEA7 dibujo_del_final Ternas: trazo o salto con la parte alta de la X, la X y la Y
+D 0xBEA7 0xBEE0 relleno_2 Lo que quedo en la memoria
+D 0xBEE0 0xBEE9 firma "ASCII-MSX". No la lee nadie
+D 0xBEE9 0xBF00 relleno_3 Lo que quedo en la memoria
+D 0xBF4D 0xBF55 sitio_del_saludo Dos sprites: linea, columna, dibujo y color
+D 0xBF55 0xBF65 dibujo_del_saludo Dos dibujos de ocho por ocho
+D 0xBF65 0xC000 relleno_4 Lo que quedo en la memoria
+B 0x9C00 ===== MONSTRUOS Y EMPEZAR =====
+L 0x9C00 USR2_que_monstruo_hay E9A8h, el monstruo de esta habitacion, si sigue vivo
+C 0x9C00 cuantos monstruos hay
+C 0x9C04 monstruos
+C 0x9C07 los monstruos que quedan: 1, sigue ahi
+L 0x9C0A mira_un_monstruo
+C 0x9C0B sigue vivo
+C 0x9C0F la columna de la habitacion
+C 0x9C12 su columna
+C 0x9C16 la fila de la habitacion
+C 0x9C19 su fila
+C 0x9C1E para poder borrarlo luego
+C 0x9C23 cual es
+C 0x9C24 que monstruo hay aqui; FFh, ninguno
+L 0x9C28 monstruo_siguiente
+L 0x9C29 monstruo_siguiente_p1
+C 0x9C2E ninguno
+C 0x9C30 que monstruo hay aqui; FFh, ninguno
+L 0x9C34 partida_nueva todos los cofres y monstruos, y la habitacion de salida
+C 0x9C34 a cero
+C 0x9C36 cuantas casillas ha corrido la habitacion a lo ancho
+C 0x9C39 y a lo alto
+C 0x9C3C columna 23
+C 0x9C3E la columna de la habitacion
+C 0x9C41 fila 15
+C 0x9C43 la fila de la habitacion
+C 0x9C46 ciento sesenta cofres
+C 0x9C48 cuantos cofres hay
+C 0x9C4B ochenta y cinco monstruos
+C 0x9C4D cuantos monstruos hay
+C 0x9C50 todos en su sitio
+C 0x9C52 160 veces
+C 0x9C54 los cofres que quedan: 1, sigue ahi
+L 0x9C57 partida_nueva_p1
+C 0x9C57 los cofres que quedan: 1, sigue ahi
+C 0x9C5B 85 veces
+C 0x9C5D los monstruos que quedan: 1, sigue ahi
+L 0x9C60 partida_nueva_p2
+C 0x9C60 los monstruos que quedan: 1, sigue ahi
+L 0x9C65 USR_los_sprites los 56 dibujos, y empieza la partida
+C 0x9C71 todos los cofres y monstruos, y la habitacion de salida
+B 0xA000 ===== CORRER EL MAPA =====
+L 0xA000 USR_un_paso corre la habitacion una casilla; al acabarse, pasa a la de al lado
+C 0xA000 hacia donde va: 1 arriba, 2 derecha, 3 abajo; lo demas, izquierda
+C 0xA003 arriba
+C 0xA008 a la derecha
+C 0xA00D abajo
+C 0xA012 cuantas casillas ha corrido la habitacion a lo ancho
+C 0xA015 a la izquierda
+C 0xA016 se sale: la habitacion de al lado
+C 0xA01B cuantas casillas ha corrido la habitacion a lo ancho
+C 0xA01E las 16 por 16 casillas que se ven
+L 0xA021 paso_arriba
+C 0xA021 y a lo alto
+C 0xA02A y a lo alto
+C 0xA02D las 16 por 16 casillas que se ven
+L 0xA030 paso_a_la_derecha
+C 0xA030 la columna de la habitacion
+C 0xA033 la ultima columna
+C 0xA036 cuantas casillas ha corrido la habitacion a lo ancho
+C 0xA03A dieciseis casillas
+C 0xA03F cuantas casillas ha corrido la habitacion a lo ancho
+C 0xA042 las 16 por 16 casillas que se ven
+L 0xA045 paso_abajo
+C 0xA045 la fila de la habitacion
+C 0xA048 la ultima fila
+C 0xA04B y a lo alto
+C 0xA04F dieciseis casillas
+C 0xA054 y a lo alto
+C 0xA057 las 16 por 16 casillas que se ven
+L 0xA05A habitacion_de_arriba
+C 0xA05A la fila de la habitacion
+C 0xA05E no hay mas mapa
+C 0xA061 la fila de la habitacion
+C 0xA064 entra por abajo
+C 0xA066 y a lo alto
+C 0xA069 la del guerrero y las ocho de alrededor
+C 0xA06C las 16 por 16 casillas que se ven
+L 0xA06F habitacion_de_la_derecha
+C 0xA06F la columna de la habitacion
+C 0xA073 la columna de la habitacion
+C 0xA076 a cero
+C 0xA078 cuantas casillas ha corrido la habitacion a lo ancho
+C 0xA07B la del guerrero y las ocho de alrededor
+C 0xA07E las 16 por 16 casillas que se ven
+L 0xA081 habitacion_de_abajo
+C 0xA081 la fila de la habitacion
+C 0xA085 la fila de la habitacion
+C 0xA088 a cero
+C 0xA08A y a lo alto
+C 0xA08D la del guerrero y las ocho de alrededor
+C 0xA090 las 16 por 16 casillas que se ven
+L 0xA093 habitacion_de_la_izquierda
+C 0xA093 la columna de la habitacion
+C 0xA09A la columna de la habitacion
+C 0xA09D entra por la derecha
+C 0xA09F cuantas casillas ha corrido la habitacion a lo ancho
+C 0xA0A2 la del guerrero y las ocho de alrededor
+L 0xA0A5 USR5_ensena_la_habitacion las 16 por 16 casillas que se ven
+C 0xA0A5 la del centro
+C 0xA0A8 cuantas casillas ha corrido la habitacion a lo ancho
+C 0xA0AF y a lo alto
+C 0xA0B2 por cuarenta y ocho
+C 0xA0B3 por 2
+C 0xA0B8 por 2
+C 0xA0BC por 2
+C 0xA0C0 por 2
+C 0xA0C4 por 2
+C 0xA0C9 dieciseis renglones
+L 0xA0CE un_renglon
+C 0xA0CE dieciseis casillas
+C 0xA0D8 renglon siguiente de la pantalla
+C 0xA0DE y del mapa
+L 0xA0E8 USR4_monta_nueve_habitaciones la del guerrero y las ocho de alrededor
+C 0xA0E8 veinticuatro pares de renglones
+C 0xA0EA nueve habitaciones ya montadas: 48 por 48 casillas
+L 0xA0ED USR4_monta_nueve_habitaciones_p1
+L 0xA0F0 suelo_renglon_par
+C 0xA0F0 el suelo, de dos en dos
+L 0xA0FC suelo_renglon_impar
+C 0xA10B y que monstruo hay
+C 0xA10E su habitacion, en el mapa
+C 0xA111 la columna de la habitacion
+C 0xA118 la fila de la habitacion
+C 0xA11B por cuarenta y ocho
+C 0xA11C por 2
+C 0xA121 por 2
+C 0xA125 por 2
+C 0xA129 por 2
+C 0xA12D por 2
+C 0xA135 nueve habitaciones ya montadas: 48 por 48 casillas
+C 0xA13B si hay uno en esa habitacion y sigue cerrado, lo pone
+C 0xA13E cada una, un byte
+C 0xA141 la mitad baja dice que lados; la alta, de que es el muro
+C 0xA144 nueve habitaciones ya montadas: 48 por 48 casillas
+C 0xA14A si hay uno en esa habitacion y sigue cerrado, lo pone
+C 0xA150 la mitad baja dice que lados; la alta, de que es el muro
+C 0xA153 nueve habitaciones ya montadas: 48 por 48 casillas
+C 0xA159 si hay uno en esa habitacion y sigue cerrado, lo pone
+C 0xA15F la mitad baja dice que lados; la alta, de que es el muro
+C 0xA162 nueve habitaciones ya montadas: 48 por 48 casillas
+C 0xA16A si hay uno en esa habitacion y sigue cerrado, lo pone
+C 0xA170 la mitad baja dice que lados; la alta, de que es el muro
+C 0xA173 nueve habitaciones ya montadas: 48 por 48 casillas
+C 0xA179 si hay uno en esa habitacion y sigue cerrado, lo pone
+C 0xA17F la mitad baja dice que lados; la alta, de que es el muro
+C 0xA182 nueve habitaciones ya montadas: 48 por 48 casillas
+C 0xA188 si hay uno en esa habitacion y sigue cerrado, lo pone
+C 0xA18E la mitad baja dice que lados; la alta, de que es el muro
+C 0xA191 nueve habitaciones ya montadas: 48 por 48 casillas
+C 0xA197 si hay uno en esa habitacion y sigue cerrado, lo pone
+C 0xA19D la mitad baja dice que lados; la alta, de que es el muro
+C 0xA1A0 nueve habitaciones ya montadas: 48 por 48 casillas
+C 0xA1A6 si hay uno en esa habitacion y sigue cerrado, lo pone
+C 0xA1AC la mitad baja dice que lados; la alta, de que es el muro
+C 0xA1AF nueve habitaciones ya montadas: 48 por 48 casillas
+C 0xA1B5 si hay uno en esa habitacion y sigue cerrado, lo pone
+C 0xA1BB la mitad baja dice que lados; la alta, de que es el muro
+L 0xA1BF busca_un_cofre si hay uno en esa habitacion y sigue cerrado, lo pone
+C 0xA1BF donde se monta la habitacion
+C 0xA1C2 cofres
+C 0xA1C5 la columna de la habitacion
+C 0xA1CA la columna que se busca
+C 0xA1CD la fila de la habitacion
+C 0xA1D2 la fila que se busca
+C 0xA1D5 cuantos cofres hay
+C 0xA1D9 los cofres que quedan: 1, sigue ahi
+L 0xA1DD mira_un_cofre
+C 0xA1E0 sigue cerrado
+C 0xA1E4 la columna que se busca
+C 0xA1EC la fila que se busca
+C 0xA1F4 que hay dentro
+C 0xA1F5 que hay en el cofre
+C 0xA1F8 donde esta apuntado ese cofre
+C 0xA1FC donde se monta la habitacion
+C 0xA1FF octavo renglon, septima casilla: el centro
+C 0xA203 el cofre
+C 0xA206 donde se monta la habitacion
+L 0xA20A cofre_siguiente
+L 0xA20B cofre_siguiente_p1
+C 0xA211 donde se monta la habitacion
+L 0xA225 pinta_los_muros la mitad baja dice que lados; la alta, de que es el muro
+C 0xA235 la cifra alta, abajo
+C 0xA239 la primera clase de muro
+C 0xA23C de que casilla es el muro
+C 0xA241 maciza
+C 0xA243 dieciseis renglones de muro
+C 0xA246 por 2
+C 0xA24B por 2
+C 0xA251 por 2
+C 0xA257 por 2
+C 0xA25D por 2
+C 0xA263 por 2
+C 0xA269 por 2
+C 0xA26F por 2
+L 0xA275 esquina_de_arriba_a_la_izquierda
+C 0xA279 C casillas de ancho y B de alto
+L 0xA27D lado_izquierdo
+C 0xA285 C casillas de ancho y B de alto
+L 0xA289 esquina_de_abajo_a_la_izquierda
+C 0xA291 C casillas de ancho y B de alto
+L 0xA295 lado_de_arriba
+C 0xA29D C casillas de ancho y B de alto
+L 0xA2A1 lado_de_abajo
+C 0xA2A9 C casillas de ancho y B de alto
+L 0xA2AD esquina_de_arriba_a_la_derecha
+C 0xA2B5 C casillas de ancho y B de alto
+L 0xA2B9 lado_derecho
+C 0xA2C1 C casillas de ancho y B de alto
+L 0xA2C5 esquina_de_abajo_a_la_derecha
+C 0xA2C7 3 veces
+C 0xA2CD C casillas de ancho y B de alto
+L 0xA2D1 pinta_un_bloque C casillas de ancho y B de alto
+L 0xA2D2 renglon_de_bloque
+C 0xA2D2 de que casilla es el muro
+L 0xA2D7 renglon_de_bloque_p1
+C 0xA2DB el ancho del mapa montado, menos lo escrito
+C 0xA2DE y a la primera casilla del bloque
+B 0xA300 ===== LOS DIBUJOS =====
+L 0xA300 USR_los_caracteres pone SCREEN 2 a mano, engorda las letras y carga los muros y el rotulo
+C 0xA30B el chip, en SCREEN 2
+C 0xA311 las letras de la BIOS
+C 0xA314 ocho veces 256: los 256 caracteres
+C 0xA316 0 veces
+L 0xA318 engorda_las_letras_1
+C 0xA319 cada punto, y el de al lado: letra gorda
+C 0xA32C las letras de la BIOS
+C 0xA331 0 veces
+L 0xA333 engorda_las_letras_2
+C 0xA334 otra vez, en el segundo tercio
+C 0xA347 las letras de la BIOS
+C 0xA34C 0 veces
+L 0xA34E engorda_las_letras_3
+C 0xA34F y en el tercero
+C 0xA365 blanco sobre negro
+C 0xA37B blanco sobre verde
+C 0xA383 desde el caracter A0h
+L 0xA3B0 USR1_quita_el_cofre cambia el cofre por suelo, en lo que esta montado
+C 0xA3B2 nueve habitaciones ya montadas: 48 por 48 casillas
+C 0xA3B8 mira si esta en la lista
+L 0xA3C0 habitacion_maciza dieciseis renglones de muro
+L 0xA3C3 renglon_macizo
+C 0xA3C4 de que casilla es el muro
+C 0xA3C7 16 veces
+L 0xA3C9 direccion_equivocada la linea 100 la pone en USR1, y antes de usarla la cambia por la buena
+C 0xA3C9 muro en las dieciseis
+C 0xA3CD y las otras dos habitaciones de ese renglon
+B 0xBF00 ===== EL SALUDO =====
+L 0xBF00 saludo llena los colores dos veces y deja un emblema pequeno en dos sprites
+C 0xBF00 dos vueltas: primero FFh y luego 0
+L 0xBF03 saludo_p1
+C 0xBF03 de la septima linea de cada caracter a la primera
+L 0xBF06 saludo_p2
+C 0xBF06 por toda la tabla de caracteres
+L 0xBF09 saludo_linea
+C 0xBF11 la misma del caracter siguiente
+C 0xBF16 hasta los 256
+C 0xBF1A la linea de encima
+C 0xBF1F las dos vueltas
+C 0xBF22 fondo y tinta, negros
+C 0xBF2C registro 1: sprites pequenos, al doble

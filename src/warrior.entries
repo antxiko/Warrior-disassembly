@@ -1,0 +1,10 @@
+# Puntos de entrada que el trazado NO puede deducir solo.
+0xBF00   # DEFUSR de la linea 50
+0x9C65   # DEFUSR de la 100
+0xA300   # DEFUSR de la 100
+0xA3C9   # DEFUSR1 de la 100
+0xA0E8   # DEFUSR4
+0xA0A5   # DEFUSR5
+0xA3B0   # DEFUSR1
+0x9C00   # DEFUSR2
+0xA000   # DEFUSR de la 140
